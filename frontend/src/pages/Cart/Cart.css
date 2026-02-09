@@ -1,0 +1,145 @@
+.cart {
+  margin-top: 30px; /* 避免被顶部导航栏遮挡 */
+}
+
+.cart-items-title {
+  display: grid;
+  /* 核心布局：定义6列的宽度 */
+  /* 1fr 1.5fr ... 表示比例，Title 给宽一点(1.5fr)，Remove 给窄一点(0.5fr) */
+  grid-template-columns: 1fr 1.5fr 1fr 1fr 1fr 0.5fr;
+  align-items: center;
+  color: gray;
+  font-size: max(1vw, 12px); /* 响应式字体，最小12px */
+}
+
+/* 商品行的具体样式 */
+.cart-items-item {
+  margin: 10px 0px;
+  color: black;
+}
+
+/* 调整商品图片大小 */
+.cart-items-item img {
+  width: 50px;
+}
+
+/* 分割线样式 */
+.cart hr {
+  height: 1px;
+  background-color: #e2e2e2;
+  border: none;
+}
+
+/* 移除按钮 X 的样式 */
+.cross {
+  cursor: pointer;
+}
+
+/* 鼠标悬停在 X 上时变黑或变色 */
+.cross:hover {
+  color: tomato;
+  font-weight: 700;
+}
+hr {
+  height: 1px;
+  border: none;
+  background-color: #e2e2e2;
+}
+/* --- 购物车底部区域布局 --- */
+.cart-bottom {
+  margin-top: 80px; /* 与上方列表拉开距离 */
+  display: flex;
+  justify-content: space-between; /* 左右两栏分开 */
+  gap: max(12vw, 20px); /* 响应式间距，屏幕大时间距大 */
+}
+
+/* --- 左侧：总计区域 --- */
+.cart-total {
+  flex: 1; /* 占 1 份宽度 */
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cart-total h2 {
+  font-weight: 600; /* 标题加粗 */
+}
+
+.cart-total-details {
+  display: flex;
+  justify-content: space-between;
+  color: #555;
+  /* 既然你的HTML里这部分没有写 <hr>, 我们用下边框模拟分割线 */
+  border-bottom: 1px solid #e2e2e2;
+  padding-bottom: 10px;
+}
+
+/* 让最后一个 Total 行没有下划线（可选，如果想保留也可以） */
+.cart-total-details:last-child {
+  border-bottom: none;
+}
+
+.cart-total button {
+  border: none;
+  color: white;
+  background-color: tomato; /* 你的主题色 */
+  width: max(15vw, 200px); /* 按钮宽度响应式 */
+  padding: 12px 0px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.cart-total button:hover {
+  background-color: #ff4c24; /* 悬停稍微变亮 */
+}
+
+/* --- 右侧：优惠码区域 --- */
+.cart-promocode {
+  flex: 1; /* 占 1 份宽度 */
+}
+
+.cart-promocode p {
+  color: #555;
+}
+
+.cart-promocode-in {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #eaeaea; /* 灰色背景条 */
+  border-radius: 4px;
+}
+
+.cart-promocode-in input {
+  background: transparent;
+  border: none;
+  outline: none;
+  padding-left: 10px;
+  flex: 1; /* 输入框占满剩余空间 */
+  height: 40px; /* 增加一点高度 */
+}
+
+.cart-promocode-in button {
+  width: max(10vw, 150px);
+  padding: 12px 5px;
+  background-color: black; /* 黑色按钮 */
+  border: none;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* --- 移动端适配 --- */
+@media (max-width: 750px) {
+  .cart-bottom {
+    flex-direction: column-reverse; /* 手机上把优惠码放到下面，或者是 column 正序 */
+    display: flex;
+    gap: 50px;
+  }
+
+  .cart-promocode {
+    justify-content: start;
+  }
+}

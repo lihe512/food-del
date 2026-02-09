@@ -1,0 +1,80 @@
+/* 1. 外层：全屏遮罩层 */
+.login-popup {
+  position: absolute; /* 或者 fixed，更能保证锁住屏幕 */
+  z-index: 1; /* 提高层级，盖住导航栏 */
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5); /* 半透明黑色背景 */
+  display: grid; /* 利用网格布局 */
+}
+
+/* 2. 内层：居中的白色卡片 */
+.login-popup-container {
+  place-self: center; /* 这句最关键：在网格里垂直水平居中 */
+  width: max(23vw, 330px); /* 限制最小宽度，防止手机上太窄 */
+  color: #808080;
+  background-color: white; /* 卡片是白色的 */
+  display: flex;
+  flex-direction: column;
+  gap: 25px; /* 增加间距，让布局不那么挤 */
+  padding: 25px 30px;
+  border-radius: 8px;
+  font-size: 14px;
+  animation: fadeIn 0.5s;
+}
+
+/* 标题区域 */
+.login-popup-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: black;
+}
+
+.login-popup-title img {
+  width: 16px;
+  cursor: pointer;
+}
+
+/* 输入框区域 */
+.login-popup-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.login-popup-inputs input {
+  outline: none;
+  border: 1px solid #c9c9c9;
+  padding: 10px;
+  border-radius: 4px;
+}
+
+/* 3. 按钮修复：颜色拼写修正 */
+.login-popup-container button {
+  border: none;
+  padding: 10px;
+  border-radius: 4px;
+  color: white;
+  background-color: tomato; /* ✅ 修正：tomoto -> tomato */
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* 底部协议与切换 */
+.login-popup-condition {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: -5px;
+  font-size: 13px;
+}
+
+.login-popup-condition p {
+  font-size: 13px; /* 字体稍微改小一点点更好看 */
+}
+.login-popup p span {
+  color: tomato;
+  font-weight: 500;
+  cursor: pointer;
+}
