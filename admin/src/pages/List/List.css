@@ -1,0 +1,80 @@
+/* 容器主要布局 */
+.list {
+  width: 70%;
+  margin-left: max(5vw, 25px);
+  margin-top: 50px;
+  color: #6d6d6d;
+  font-size: 16px;
+}
+
+.list p {
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+/* 表格整体结构：定义 5 列的比例 */
+/* 0.5fr(图片) 2fr(名称) 1fr(分类) 1fr(价格) 0.5fr(操作) */
+.list-table-format {
+  display: grid;
+  grid-template-columns: 0.5fr 2fr 1fr 1fr 0.5fr;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 15px;
+  border: 1px solid #cacaca;
+  font-size: 13px;
+}
+
+/* 标题行（表头）背景 */
+.title {
+  background-color: #f9f9f9;
+  font-weight: bold;
+}
+
+/* 数据行样式 */
+.divlist-table-format {
+  display: grid;
+  grid-template-columns: 0.5fr 2fr 1fr 1fr 0.5fr;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 15px;
+  border: 1px solid #cacaca;
+  border-top: none; /* 防止相邻边框变粗 */
+}
+
+/* 图片样式 */
+.divlist-table-format img {
+  width: 50px;
+  border-radius: 4px;
+}
+
+/* 删除按钮（对应图中的 X） */
+.cursor {
+  cursor: pointer;
+  text-align: center;
+}
+
+/* 如果你希望保留你代码里的按钮样式 */
+.btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: #ff4c24;
+  margin-right: 10px;
+  font-weight: 500;
+}
+
+.btn:hover {
+  color: red;
+}
+
+/* 移动端适配 */
+@media (max-width: 600px) {
+  .list-table-format {
+    grid-template-columns: 1fr 3fr 1fr;
+    gap: 15px;
+  }
+  .list-table-format b:nth-child(4),
+  .list-table-format b:nth-child(3) {
+    display: none;
+  }
+}

@@ -1,0 +1,17 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 4%; /* 左右留出 4% 间距，与内容对齐 */
+  background-color: white;
+  border-bottom: 1px solid #c9c9c9; /* 顶部的灰色分割线 */
+}
+
+.navbar .logo {
+  width: max(10%, 80px); /* 响应式宽度，最小不低于 80px */
+}
+
+.navbar .profile {
+  width: 40px;
+  border-radius: 50%; /* 圆形头像 */
+}

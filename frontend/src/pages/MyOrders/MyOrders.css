@@ -1,0 +1,56 @@
+/* 容器整体样式 */
+.my-orders {
+  margin: 50px 0px;
+}
+
+.my-orders h2 {
+  margin-bottom: 30px;
+}
+
+/* 订单卡片布局 - 使用 Grid 对齐各列 */
+.my-orders-order {
+  display: grid;
+  grid-template-columns: 0.5fr 2fr 1fr 1fr 1fr 1fr;
+  align-items: center;
+  gap: 30px;
+  font-size: 14px;
+  padding: 10px 20px;
+  border: 1px solid #c5c5c5;
+  margin: 10px 0;
+  color: #454545;
+}
+
+/* 调整图片大小 */
+.my-orders-order img {
+  width: 50px;
+}
+
+/* 状态栏样式 */
+.my-orders-order p span {
+  color: tomato;
+  margin-right: 8px;
+}
+
+.my-orders-order p b {
+  font-weight: 500;
+  color: #454545;
+}
+
+/* 跟踪按钮样式 */
+.my-orders-order button {
+  border: none;
+  padding: 12px 0;
+  border-radius: 4px;
+  background-color: #ffe1e1;
+  cursor: pointer;
+  color: #454545;
+}
+
+/* 响应式适配 */
+@media (max-width: 900px) {
+  .my-orders-order {
+    grid-template-columns: 1fr 2fr 1fr;
+    row-gap: 10px;
+    font-size: 12px;
+  }
+}

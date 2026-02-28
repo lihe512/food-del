@@ -1,0 +1,65 @@
+/* 容器样式 */
+.order {
+  padding: 30px;
+}
+
+.order h3 {
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+/* 订单列表每一项的布局 */
+.order-item {
+  display: grid;
+  grid-template-columns: 0.5fr 2fr 1fr 1fr 1fr;
+  align-items: start;
+  gap: 30px;
+  border: 1px solid #ffcccc;
+  padding: 20px;
+  margin: 10px 0;
+  font-size: 14px;
+  color: #505050;
+}
+
+/* 图片大小 */
+.order-item img {
+  width: 50px;
+}
+
+/* 食品名称样式 */
+.order-item-food {
+  font-weight: 600;
+  color: #262626;
+}
+
+/* 地址相关文字 */
+.order-item-name {
+  font-weight: 600;
+  margin-top: 15px;
+  margin-bottom: 5px;
+}
+
+.order-item-address p {
+  font-size: 13px;
+}
+
+.order-item-phone {
+  margin-top: 5px;
+}
+
+/* 下拉菜单样式 */
+.order-item select {
+  padding: 10px;
+  background-color: #ffe8e8;
+  border: 1px solid tomato;
+  outline: none;
+  cursor: pointer;
+}
+
+/* 响应式适配：当屏幕小于 900px 时 */
+@media (max-width: 900px) {
+  .order-item {
+    grid-template-columns: 1fr 2fr 1fr;
+    font-size: 12px;
+  }
+}

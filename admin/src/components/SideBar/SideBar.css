@@ -1,0 +1,45 @@
+.sidebar {
+  width: 18%; /* 侧边栏宽度 */
+  min-height: 100vh;
+  border: 1.5px solid #a9a9a9;
+  border-top: none; /* 顶部已有 navbar 分割线 */
+  font-size: max(1vw, 10px);
+}
+
+.sidebar-options {
+  padding-top: 50px;
+  padding-left: 20%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sidebar-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #a9a9a9;
+  border-right: 0; /* 右边不设边框，以便选中时与右侧融合 */
+  padding: 8px 10px;
+  border-radius: 3px 0px 0px 3px;
+  cursor: pointer;
+  text-decoration: none; /* 去除链接默认下划线 */
+  color: #494949;
+}
+
+.sidebar-option img {
+  width: 25px; /* 根据你的 assets 图片大小微调 */
+}
+
+/* 核心：当 NavLink 被选中时显示的活跃样式 */
+.sidebar-option.active {
+  background-color: #fff0ed; /* 浅橙色背景 */
+  border-color: #ff4324; /* 鲜橙色边框 */
+}
+
+/* 移动端适配：屏幕太窄时隐藏文字 */
+@media (max-width: 600px) {
+  .sidebar-option p {
+    display: none;
+  }
+}
